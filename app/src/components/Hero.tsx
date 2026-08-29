@@ -1,40 +1,80 @@
-"use client"
-import { ArrowRight } from "lucide-react";
+"use client";
 
-export default function Hero(){
+import {
+  Shader,
+  DotGrid,
+  ChromaFlow,
+  LinearGradient,
+  CursorRipples,
+  FilmGrain,
+} from "shaders/react";
 
-    const Link = "https://www.google.com";
+export default function Hero() {
+  const Link = "https://www.google.com";
 
-    return(
-        <section>
+  return (
+    <section className="flex min-h-[80svh] items-center justify-center">
+      <div className="absolute z-[-1] inset-0 bg-white/40 w-svw h-svh">
+        <Shader className="absolute inset-0 block h-full w-full">
+          <DotGrid
+            id="trailDots"
+            density={40}
+            dotSize={{
+              type: "map",
+              source: "trailFlow",
+              channel: "alpha",
+              inputMax: 1,
+              inputMin: 0,
+              outputMax: 1,
+              outputMin: 0,
+            }}
+            twinkle={0.9}
+            visible={false}
+          />
 
-            <div className="flex flex-col mt-10 bg-zinc-950 w-full p-5 md:p-16 rounded-xl">
+          <ChromaFlow
+            id="trailFlow"
+            intensity={1.4}
+            radius={2.9}
+            visible={false}
+          />
 
-                <h1 className="text-4xl md:text-8xl font-display">Sr. Product Designer</h1>
+          <LinearGradient
+            colorA="#1e1e1f"
+            colorB="#070708"
+            colorSpace="hsl"
+            end={{ x: 1, y: 0 }}
+            start={{ x: 0, y: 1 }}
+          />
 
-            <div className="mt-3 md:mt-10">
-                <p className="md:text-lg text-gray-500 mt-2">
-                    I am a senior product designer with a passion for building user-friendly and efficient products. 
-                </p>
-                <p className="md:text-2xl text-md text-white-500 mt-2">
-                    With 7+ years of experience
-                </p>
-            </div>
+          <LinearGradient
+            colorA="#000000"
+            colorB="#ffffff"
+            colorSpace="hsl"
+            end={{ x: 1, y: 0 }}
+            maskSource="trailDots"
+            start={{ x: 0, y: 1 }}
+          />
 
-            <a
-                href={Link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-10 flex md:w-fit items-center gap-2 justify-between rounded-md bg-zinc-100 px-4 py-2 font-display font-semibold text-black hover:border hover:border-white hover:bg-black hover:text-white"
-            >
-                <span>Click me</span>
-                <ArrowRight className="h-[18px] w-[18px]" />
-            </a>
-       
-            
-            </div>
+          <CursorRipples />
 
+          <FilmGrain strength={0.1} />
+        </Shader>
+      </div>
 
-        </section>
-    );
+      <div className="mx-auto reletive z-10 flex max-w-[670px] flex-col gap-2 md:gap-4 bg-white/10 backdrop-blur-2xl p-4 md:p-12">
+        <p className="mt-2 text-md font-display text-white md:text-3xl">
+          I am
+        </p>
+
+        <h1 className="text-4xl text-white md:text-6xl">
+          Sr. Product Designer
+        </h1>
+
+        <p className="mt-2 md:text-md text-sm text-white uppercase md:tracking-[6px] tracking-widest">
+          With 7+ Years of experience
+        </p>
+      </div>
+    </section>
+  );
 }

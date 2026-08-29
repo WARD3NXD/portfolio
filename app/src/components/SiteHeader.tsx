@@ -1,42 +1,90 @@
-"use client"
+"use client";
 
-import { Menu } from "lucide-react";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-export default function SiteNavigation(){
-    const Link = "https://www.google.com";
-    return(
-        <section className="w-full mt-8">
+export default function Navbar() {
+  const navItems = [
+    {
+      label: 'About Me',
+      href: '/',
+    },
+    {
+      label: 'Projects',
+      href: '/',
+    },
+    {
+      label: "Let's Talk",
+      href: '/',
+    },
+  ];
 
-        <div className="px-4 w-full flex direction left justify-between w-full items-center">
-          <div className="font-display text-xl md:text-3xl">
-            {/* branding */}
-            Mehul Mewada
-          </div>
-            <div className="hidden md:block">
-              <ul className="flex direction left gap-10 items-center">
-              <li>Home</li>
-              <li>About me</li>
-              <li>Projects</li>
-              <li>            
-                  <div className="items-center">
-                      <a 
-                      className="bg-zinc-100 text-black font-semibold px-4 py-2 rounded-md font-display hover:bg-black hover:text-white hover:border-white hover:border-1" 
-                      href={Link} 
-                      rel="noopener noreferrer" 
-                      target="_blank">
-                          Click here
-                      </a>
-                  </div>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <a><Menu className="md:hidden" size={18} /></a>
-          </div>
+  const [isOpen, setIsOpen] = useState(false);
 
+  return (
+    <header className="relative z-50 flex items-center justify-between py-4 bg-white/10 backdrop-blur-2xl md:px-[24px] w-full md:mt-4 md:w-[1800px]">
 
-        </div>
-    
-      </section>
-    );
+      {/* Logo */}
+      <a href="/" className="text-xl font-display">
+        Mehul Mewada
+      </a>
+
+      <nav className="hidden items-center gap-12 md:flex">
+        {/* Desktop Navigation */}
+        {navItems.map((item) => (
+          <a href={item.href} key={item.label}>
+            <span> {item.label} </span>
+          </a>
+        ))}
+      </nav>
+
+      {/* Mobile Menu Button */}
+      <button
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="relative flex h-10 w-10 items-center justify-center md:hidden"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+      >
+        <Menu
+          className={`absolute transition-all duration-300 ${
+            isOpen
+              ? "rotate-90 opacity-0"
+              : "rotate-0 opacity-100"
+          }`}
+          size={24}
+        />
+
+        <X
+          className={`absolute transition-all duration-300 ${
+            isOpen
+              ? "rotate-0 opacity-100"
+              : "-rotate-90 opacity-0"
+          }`}
+          size={24}
+        />
+      </button>
+
+      {/* Mobile Navigation */}
+      <div
+        className={`fixed inset-0 -z-10 bg-zinc/40 backdrop-blur-2xl transition-all duration-300 md:hidden ${
+          isOpen
+            ? "visible opacity-100"
+            : "invisible opacity-0"
+        }`}
+      >
+        <nav className="flex h-full flex-col mt-24 p-4 uppercase tracking-widest">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              className="text-2xl transition-transform duration-300 text-white flex flex-row w-full mx auto spacebetween items-center py-6 border-t border-b border-white/10"
+              key={item.label}
+            >
+              <span className="w-full">{item.label}</span>
+              <ArrowRight strokeWidth={1} />
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
 }
