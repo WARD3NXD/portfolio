@@ -14,11 +14,11 @@ export default function Hero() {
 
   return (
     <section className="flex min-h-[80svh] items-center justify-center">
-      <div className="absolute z-[-1] inset-0 bg-white/40 w-svw h-svh">
+      <div className="absolute -z-10 inset-0 bg-white/40 w-svw h-svh">
         <Shader className="absolute inset-0 block h-full w-full">
           <DotGrid
             id="trailDots"
-            density={40}
+            density={75}
             dotSize={{
               type: "map",
               source: "trailFlow",
@@ -62,7 +62,7 @@ export default function Hero() {
         </Shader>
       </div>
 
-      <div className="mx-auto reletive z-10 flex max-w-[670px] flex-col gap-2 md:gap-4 bg-white/10 backdrop-blur-2xl p-4 md:p-12">
+      <div className="mx-auto reletive flex max-w-[670px] flex-col gap-2 md:gap-4 bg-white/10 backdrop-blur-2xl p-4 md:p-12">
         <p className="mt-2 text-md font-display text-white md:text-3xl">
           I am
         </p>

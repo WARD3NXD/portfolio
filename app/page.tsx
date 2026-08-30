@@ -4,16 +4,16 @@ import SiteNavigation from "./src/components/SiteHeader";
 export default function Home() {
 
   return (
-    <div className="flex flex-col flex-1 items-center font-sans ">
+    // <div className="flex flex-col flex-1 items-center font-sans ">
       <main>
 
         {/* Navigation*/}
         <SiteNavigation />
 
         {/* Upper Part */}
-        <Hero /> 
+        <Hero />
         
       </main>
-    </div>
+    // </div>
   );
 }
