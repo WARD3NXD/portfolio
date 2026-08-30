@@ -15,7 +15,7 @@ export default function Stats() {
     { label: "Countries", number: "30+" },
   ];
 
-  const handleScrollAnimation = (element) => {
+  const handleScrollAnimation = (element: HTMLElement | null) => {
     if (!element) return;
 
     const observer = new IntersectionObserver(
