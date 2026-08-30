@@ -13,8 +13,8 @@ export default function Hero() {
   const Link = "https://www.google.com";
 
   return (
-    <section className="flex min-h-[80svh] items-center justify-center">
-      <div className="absolute -z-10 inset-0 bg-white/40 w-svw h-svh">
+    <section className="flex min-h-[60svh] md:min-h-[90svh] items-center justify-center">
+      <div className="absolute -z-10 inset-0 bg-white/40 md:h-[100svh]">
         <Shader className="absolute inset-0 block h-full w-full">
           <DotGrid
             id="trailDots"

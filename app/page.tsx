@@ -1,5 +1,6 @@
 import Hero from "./src/components/Hero";
 import SiteNavigation from "./src/components/SiteHeader";
+import Stats from "./src/components/StatsBlock";
 
 export default function Home() {
 
@@ -12,6 +13,9 @@ export default function Home() {
 
         {/* Upper Part */}
         <Hero />
+
+        {/* Stats Block */}
+        <Stats />
         
       </main>
     // </div>
