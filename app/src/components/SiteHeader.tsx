@@ -47,7 +47,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
 
-      <div className="fixed inset-0 z-90 flex flex-col w-full">
+      <div className="md:hidden fixed inset-0 z-90 flex flex-col w-full">
         {/* Logo */}
         <div className="flex flex-row w-full justify-between px-4 py-2 items-center bg-zinc/40 backdrop-blur-2xl">
           <a href="/" className="md:hidden text-2xl font-display">

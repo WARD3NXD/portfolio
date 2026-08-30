@@ -53,7 +53,7 @@ export default function Stats() {
   return (
     <section
       ref={sectionRef}
-      className="md:max-w-[1920px]"
+      className="md:max-w-[1920px] mx-auto"
     >
       <div className="md:flex md:flex-row grid grid-cols-4 gap-2 p-4 md:p-8">
         {statsItem.map((statsItem, index) => (
